@@ -25,7 +25,7 @@
 | プロジェクト保存 | `dataviz-tool-header` の `setProjectConfig` / `?projectId=` |
 | 作成画面の公開 | ヘッダーのシェア（読込・保存の右）。`setShareConfig` / `shareProject()` |
 | シェアテーブル | `matrix_table_chart_shares` |
-| publish 関数 | `publish-matrix-table-chart-share` |
+| publish 関数 | `publish-matrix-table-chart-share`（ソースは `_app_core/supabase/functions/`。このリポジトリには置かない） |
 | 公開 URL | `/share.html?id=` |
 | 公開操作 | Parallel Coordinates / SPLOM のブラシ Reset。Adjacency matrix の並び替え（名前 / 頻度 / クラスタ）。他は空 |
 
@@ -47,7 +47,9 @@ matrix-table-chart.dataviz.jp  CNAME  matrix-table-chart.netlify.app.
 
 ロールバックは Netlify の直前デプロイを restore する。サイト自体を消す場合は DNS の CNAME も削除する。
 
-シェアテーブルの本番 migration と `publish-matrix-table-chart-share` の function deploy は、対象・コマンド・ロールバックを出して承認を得てから行う。
+シェアテーブルの本番 migration は、対象・コマンド・ロールバックを出して承認を得てから行う。
+
+`publish-matrix-table-chart-share` は、このリポジトリではなく `_app_core` からデプロイする。手順は `_app_core/supabase/README.md` の「デプロイ」。このリポジトリの push では関数は変わらない。
 
 ## データ形式
 
@@ -69,7 +71,7 @@ matrix-table-chart.dataviz.jp  CNAME  matrix-table-chart.netlify.app.
 - `js/modules/`: 7種の D3 レンダラ
 - `samples/`: locale 付きローカル fallback
 - `supabase/migrations/`: シェアテーブル
-- `supabase/functions/publish-matrix-table-chart-share/`: 公開書き込み
+- 公開書き込みの関数（`publish-matrix-table-chart-share`）は `_app_core/supabase/functions/` にある
 
 ## ローカル確認
 
