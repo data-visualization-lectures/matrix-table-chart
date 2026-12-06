@@ -51,6 +51,8 @@ matrix-table-chart.dataviz.jp  CNAME  matrix-table-chart.netlify.app.
 
 `publish-matrix-table-chart-share` は、このリポジトリではなく `_app_core` からデプロイする。手順は `_app_core/supabase/README.md` の「デプロイ」。このリポジトリの push では関数は変わらない。
 
+シェアの発行（`js/dvz-helpers.js` の `dvzPublishShareFromProject`）は、外部の共通クライアント `DVZSharePublish`（`https://id.data-viz-lectures.com/lib/dvz-share-publish.v1.js`、ソースは `dataviz-app/public/lib/`）を呼ぶ。関数への `fetch`、30 秒の上限、エラーコードごとの日本語・英語の文言は共通クライアントが持つ。このリポジトリが持つのは、共通クライアントが読めなかったときの文言だけ。代替コピーは置かない。`index.html` が `<head>` で読み込み（埋め込み表示では読まない）、シェアはその読み込みを待ってから呼ぶ。
+
 ## データ形式
 
 先頭列が行ラベル、2列目以降が列ラベル。セルは交差の値。リスト形式（行・列・値の3列）にはしない。CSV / TSV / JSON を読む。

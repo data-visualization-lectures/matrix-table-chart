@@ -16,6 +16,13 @@
         document.head.appendChild(s);
       });
     }
+    // The client of the publish-* share function (window.DVZSharePublish). It needs none of the
+    // libraries below to load, so it is fetched alongside them; dvzPublishShareFromProject
+    // (js/dvz-helpers.js) waits for this promise, which never rejects.
+    window.dvzSharePublishLib = loadScript('https://id.data-viz-lectures.com/lib/dvz-share-publish.v1.js')
+      .catch((err) => {
+        console.error('[matrix-table-chart] share publish lib load failed:', err);
+      });
     (async () => {
       try {
         await loadScript('https://id.data-viz-lectures.com/lib/supabase.v1.js');
@@ -241,7 +248,7 @@
   <script src="https://id.data-viz-lectures.com/lib/settings-compat.v1.js"></script>
   <script src="js/matrix-model.js?v=2"></script>
   <script src="js/settings-spec.js"></script>
-  <script src="js/dvz-helpers.js?v=7"></script>
+  <script src="js/dvz-helpers.js?v=8"></script>
   <script src="js/chart-registry.js?v=4"></script>
   <script src="js/modules/heatmap.js?v=5"></script>
   <script src="js/modules/mosaic.js"></script>
